@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEOLAiA-Weihnachtsquiz – Vision und Mission</title>
+  <style>
+    :root { --nacht:#0d2620; --tanne:#173b31; --beere:#8b233e; --gold:#f6d386; --papier:#fbf5e8; --text:#232c28; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; background:var(--papier); color:var(--text); font:1rem/1.65 system-ui,sans-serif; overflow-x:hidden; }
+    h1,h2,h3 { font-family:Georgia,serif; }
+    :focus-visible { outline:3px solid #1262aa; outline-offset:4px; }
+    .rahmen { width:min(70rem,calc(100% - 2rem)); margin-inline:auto; }
+    .kopf { position:relative; overflow:hidden; padding:3.5rem 0 4.5rem; background:linear-gradient(160deg,var(--nacht),var(--tanne)); color:var(--papier); text-align:center; }
+    .kopf h1 { margin:.5rem 0 1rem; font-size:clamp(2.2rem,6.5vw,4.3rem); color:var(--gold); }
+    .rubrik { color:var(--gold); font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .einladung { max-width:42rem; margin:0 auto; }
+    .zuckerstange { height:.6rem; background:repeating-linear-gradient(-45deg,var(--beere) 0 12px,#fff 12px 24px); }
+    main { padding:2rem 0 3.5rem; }
+    .fortschritt { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; padding:1rem 1.3rem; border:2px dashed #b89b60; border-radius:1rem; background:#fff8e6; }
+    .fortschritt p { margin:0; font-weight:700; }
+    .leiste { flex:1 1 14rem; height:.9rem; overflow:hidden; border-radius:99px; background:#eadfc8; }
+    .leiste span { display:block; width:var(--anteil,0); height:100%; background:linear-gradient(90deg,var(--beere),#c9485f,var(--gold)); transition:width .4s; }
+    .karten { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.4rem; margin:1.75rem 0 2.25rem; }
+    .tuer { overflow:hidden; border-radius:1rem; background:#fff; box-shadow:0 .35rem 1rem #2a1f1a1f; }
+    .tuer summary { min-height:14rem; display:flex; flex-direction:column; padding:1.1rem 1.2rem; cursor:pointer; list-style:none; background:var(--tanne); color:#fbf5e8; }
+    .tuer:nth-child(even) summary { background:var(--beere); }
+    .tuer summary::-webkit-details-marker { display:none; }
+    .nummer { font:3.4rem Georgia,serif; color:var(--gold); }
+    .ort { margin:auto 0 .2rem; color:var(--gold); font-size:.82rem; font-weight:800; text-transform:uppercase; }
+    .tuer h3 { margin:.2rem 0; font-size:1.35rem; }
+    .tuer-inhalt { padding:1.15rem 1.3rem; border-top:4px solid var(--gold); background:#fffdf6; }
+    .entdeckung { padding:.7rem .9rem; border-radius:.7rem; background:#f6ecd2; }
+    .netz { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin:2rem 0; padding:1.5rem; border-radius:1rem; background:linear-gradient(135deg,var(--tanne),var(--nacht)); color:#fff; }
+    .netz h2 { margin:0 0 .4rem; color:var(--gold); }
+    .netz p { margin:0; }
+    button,.link { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; padding:.65rem 1.2rem; border:2px solid var(--beere); border-radius:.6rem; background:var(--beere); color:#fff; font:inherit; font-weight:750; cursor:pointer; text-decoration:none; }
+    button:hover { background:#68182d; }
+    button:disabled { background:#d8cbb2; color:#5d5244; border-color:#b9a88e; cursor:not-allowed; }
+    .netz .link { background:var(--gold); border-color:var(--gold); color:var(--nacht); }
+    .aufruf { padding:1.5rem; text-align:center; border:2px solid #b89b60; border-radius:1rem; background:#fff8e6; }
+    #quiz { max-width:50rem; margin-inline:auto; }
+    fieldset { margin:0 0 1rem; padding:.7rem 1rem 1rem; border:1px solid #e2d5bc; border-radius:.8rem; background:#fff; }
+    legend { color:var(--tanne); font-weight:800; }
+    .antwort { display:flex; gap:.6rem; align-items:baseline; padding:.45rem .35rem; }
+    .antwort input { accent-color:var(--beere); }
+    .aktionen { display:flex; flex-wrap:wrap; gap:.75rem; }
+    .sekundaer { background:#fff; color:var(--beere); }
+    .auswertung { margin-top:1.5rem; padding:1.5rem; border:2px solid #b89b60; border-radius:1rem; background:#fff8e6; }
+    .richtig { color:var(--tanne); } .falsch { color:var(--beere); }
+    .symbol { margin-top:1.5rem; padding:1.4rem; text-align:center; border-radius:1rem; background:#f6ecd2; }
+    .lebkuchen { display:block; font-size:6rem; margin:.2rem auto; }
+    .einloesung { margin-top:.8rem; padding:.8rem 1rem; border-radius:.8rem; background:var(--tanne); color:#fff; }
+    .einloesung a { color:var(--gold); font-weight:750; }
+    footer { padding:1.2rem 0; border-top:.25rem solid var(--gold); background:var(--nacht); color:#fff; }
+    footer p { margin:.2rem 0; } footer a { color:var(--gold); }
+    dialog { width:min(40rem,calc(100% - 1.5rem)); max-height:calc(100vh - 2rem); padding:0; border:3px solid var(--gold); border-radius:1.2rem; background:#fff8e6; box-shadow:0 1rem 3rem #000a; }
+    dialog::backdrop { background:#0d2620cc; backdrop-filter:blur(3px); }
+    .dialog-kopf { padding:1rem; background:var(--tanne); color:var(--gold); text-align:center; }
+    .dialog-kopf h2 { margin:.2rem; }
+    .dialog-body { max-height:70vh; overflow:auto; padding:1rem 1.4rem; }
+    .dialog-body button { width:100%; margin-top:1rem; }
+  </style>
+</head>
+<body>
+<dialog id="willkommen" aria-labelledby="willkommen-titel">
+  <div class="dialog-kopf"><h2 id="willkommen-titel">Willkommen beim NEOLAiA Quiz 🎁</h2></div>
+  <div class="dialog-body">
+    <p>Willkommen beim NEOLAiA Quiz der Students Advisory Group der Uni Bielefeld. Schön, dass du dabei bist!</p>
+    <p><strong>So funktioniert das Quiz:</strong></p>
+    <ul>
+      <li><strong>Station 1:</strong> Visionen und Mission von NEOLAiA findest du an der Pinnwand vor der Mensa.</li>
+      <li><strong>Station 2:</strong> Alle NEOLAiA-Angebote für Studis findest du an der Pinnwand vor dem Haupteingang.</li>
+      <li><strong>Station 3:</strong> An der Pinnwand am Westend, in der Nähe vom Schwimmbad, stellen sich die Partneruniversitäten vor.</li>
+      <li>Öffne alle sechs Türchen und beantworte das Quiz.</li>
+      <li>Danach erhältst du ein geheimes Symbol. Merke es dir gut.</li>
+      <li>Schicke dein Symbol per E-Mail an <strong>neolaia-students@uni-bielefeld.de</strong>, um die Weihnachtsüberraschung einzulösen.</li>
+    </ul>
+    <button id="willkommen-start" type="button">Los geht’s, Weihnachtsquiz starten</button>
+  </div>
+</dialog>
+
+<header class="kopf">
+  <div class="rahmen">
+    <p class="rubrik">NEOLAiA · Weihnachtsquiz · Station 1 von 3</p>
+    <h1>Eine Allianz mit Visionen</h1>
+    <p class="einladung">Sechs Türchen erzählen, wohin NEOLAiA bis 2030 will und wie die Allianz dorthin kommt. Öffne alle Türchen und beantworte anschließend das Quiz.</p>
+  </div>
+</header>
+<div class="zuckerstange" aria-hidden="true"></div>
+
+<main class="rahmen">
+  <section id="reise">
+    <div class="fortschritt">
+      <p id="zaehler">Du hast 0 von 6 Türchen geöffnet.</p>
+      <div class="leiste" aria-hidden="true"><span id="leiste"></span></div>
+    </div>
+    <div class="karten" id="karten"></div>
+
+    <section class="netz">
+      <div><h2>Die ganze Allianz auf der Website</h2><p>Mehr zu Vision, Mission und Mitgliedsinstitutionen findest du auf der NEOLAiA-Website.</p></div>
+      <a class="link" href="https://neolaiacampus.eu/vision-and-mission/" target="_blank" rel="noopener noreferrer">Zur NEOLAiA-Website ↗</a>
+    </section>
+
+    <div class="aufruf">
+      <h2>Bereit für das Weihnachtsquiz?</h2>
+      <p>Sechs Fragen, jeweils eine richtige Antwort. Pro Treffer gibt es einen Stern.</p>
+      <p id="freischaltung">Öffne zuerst alle sechs Türchen.</p>
+      <button id="start" type="button" disabled>Quiz wird freigeschaltet …</button>
+    </div>
+  </section>
+
+  <section id="quiz" aria-labelledby="quiz-titel" hidden>
+    <h2 id="quiz-titel" tabindex="-1">Das Weihnachtsquiz</h2>
+    <p>Wähle bei jeder Frage eine Antwort.</p>
+    <p id="quiz-fortschritt"><strong>0 von 6 Fragen beantwortet</strong></p>
+    <form id="formular">
+      <div id="fragen"></div>
+      <div class="aktionen">
+        <button type="submit">Quiz auswerten</button>
+        <button class="sekundaer" id="zurueck" type="button">Zurück zu den Türchen</button>
+      </div>
+    </form>
+
+    <section class="auswertung" id="auswertung" hidden>
+      <h2 id="ergebnis-titel" tabindex="-1"></h2>
+      <p id="sterne"></p>
+      <p id="ergebnis-text"></p>
+      <ol id="loesungen"></ol>
+      <button class="sekundaer" id="neustart" type="button">Quiz neu beginnen</button>
+
+      <section class="symbol">
+        <h3>Dein geheimes Symbol 🎄</h3>
+        <span class="lebkuchen" role="img" aria-label="Lebkuchenmännchen">🍪</span>
+        <p>Merke dir das Lebkuchenmännchen als geheimes Symbol für Station 1.</p>
+        <div class="einloesung"><strong>Einlösen:</strong> Schicke abschließend eine E-Mail an <a href="mailto:neolaia-students@uni-bielefeld.de?subject=Mein%20geheimes%20Symbol">neolaia-students@uni-bielefeld.de</a> und nenne darin dein geheimes Symbol.</div>
+      </section>
+    </section>
+  </section>
+</main>
+
+<footer><div class="rahmen"><p>Frohe Weihnachten und viel Freude beim Entdecken der NEOLAiA-Allianz!</p><p>Grundlage: <a href="https://neolaiacampus.eu/vision-and-mission/" target="_blank" rel="noopener noreferrer">NEOLAiA – Vision und Mission</a>.</p></div></footer>
+
+<script>
+const tuerDaten=[
+{ort:"Vision bis 2030",name:"Eine starke europäische Universität",zusatz:"Das Zukunftsbild der Allianz",text:["Bis 2030 sieht sich NEOLAiA als starke, eng verknüpfte europäische Universität, die für europäische Werte und hochwertige Bildung für alle Mitgliedsregionen steht.","Die Allianz will eine offene, inklusive Umgebung sein, in der Gemeinschaften gemeinsam globale Herausforderungen angehen."],entdeckung:"Digitalisierung und persönlicher Kontakt sollen zusammengehen."},
+{ort:"Mission · Ziel 1",name:"Regionale Vernetzung",zusatz:"Mobilität gegen Populismus",text:["Ziel 1 setzt auf Internationalisierung und akademischen Austausch, um einer weltoffenen Haltung gegen nationalistische und populistische Spannungen den Weg zu bereiten.","Es entstehen neue Mobilitäts- und Multikulturprogramme, die über klassische Austauschprogramme hinausgehen."],entdeckung:"Austausch soll ganze Regionen verbinden."},
+{ort:"Mission · Ziel 2",name:"Inklusion und Interkulturalität",zusatz:"Gleiche Chancen für alle",text:["Ziel 2 will Barrieren für unterrepräsentierte Gruppen abbauen. Dafür entstehen gemeinsame Standards für Diversität und Inklusion sowie für plurilinguale Bildung.","Auch Weiterbildung und offene Veranstaltungen sollen Vielfalt sichtbar machen."],entdeckung:"Vielfalt wird als sozialer und wirtschaftlicher Gewinn verstanden."},
+{ort:"Mission · Ziel 3",name:"Forschung mit regionaler Wirkung",zusatz:"Wissen, das in der Region ankommt",text:["Ziel 3 verbindet regionale Stärken mit Wissenstransfer und offener Wissenschaft.","Forschung soll echte Wirkung in der Regionalentwicklung entfalten."],entdeckung:"Forschung soll der Region dienen."},
+{ort:"Mission · Ziel 4",name:"Ideen werden Unternehmen",zusatz:"Gründergeist abseits der Metropolen",text:["Ziel 4 stärkt unternehmerische Ausbildung, Produktideen, Gründungsunterstützung und Inkubation.","Universitäten verbinden Lehre, Forschung und wirtschaftliche Entwicklung, besonders in Regionen abseits großer Städte."],entdeckung:"Aus einer Studienidee kann ein Start-up entstehen."},
+{ort:"Mission · Ziel 5",name:"Ein europäischer Lernraum",zusatz:"Gemeinsam studieren über Grenzen",text:["Ziel 5 erweitert gemeinsame Lehr- und Lernprogramme.","Die Zahl der Doppel- und Mehrfachstudiengänge soll steigen, als europäischer Lernraum mit regionalen und vielfältigen Sichtweisen."],entdeckung:"Ein Studium kann mehrere Länder und Perspektiven verbinden."}
+];
+
+const quizDaten=[
+{frage:"Was beschreibt die Vision der Allianz für 2030?",optionen:["Eine starke, eng verknüpfte europäische Universität","Eine Hochschule, die nur Onlinekurse anbietet","Eine Allianz ohne gemeinsame Werte"],richtig:0,erklaerung:"Die Vision beschreibt eine integrierte europäische Universität mit hoher Bildungsqualität."},
+{frage:"Womit will Ziel 1 dem Populismus begegnen?",optionen:["Mit strengeren Austauschregeln","Mit Innovation in der akademischen Mobilität","Mit weniger internationaler Zusammenarbeit"],richtig:1,erklaerung:"Ziel 1 setzt auf akademische Mobilität und eine weltoffene Haltung."},
+{frage:"Was soll nach Ziel 2 Teilnahmebarrieren abbauen?",optionen:["Gemeinsame Standards für Inklusion und Interkulturalität","Höhere Studiengebühren","Zusätzliche Pflichtprüfungen"],richtig:0,erklaerung:"Ziel 2 setzt gemeinsame Standards gegen Barrieren für unterrepräsentierte Gruppen ein."},
+{frage:"Welche Wirkung soll Forschung nach Ziel 3 haben?",optionen:["Ausschließlich Publikationen","Konkrete Lösungen und Wissenstransfer in der Region","Nur Forschung in Großstädten"],richtig:1,erklaerung:"Ziel 3 will Forschung mit realer Wirkung in der Regionalentwicklung stärken."},
+{frage:"Was gehört zu Ziel 4?",optionen:["Gründungsunterstützung und Inkubation","Die Schließung ländlicher Standorte","Nur Sprachkurse"],richtig:0,erklaerung:"Ziel 4 stärkt unternehmerische Ausbildung und Start-ups auch außerhalb der Metropolen."},
+{frage:"Was meint der europäische Lernraum in Ziel 5?",optionen:["Gemeinsame Programme mit Doppel- und Mehrfachabschlüssen","Die Abschaffung von Auslandsstudium","Abschlüsse ohne regionale Sichtweisen"],richtig:0,erklaerung:"Ziel 5 baut gemeinsame Lehr- und Lernprogramme mit Mehrfachabschlüssen aus."}
+];
+
+const karten=document.getElementById("karten"),reise=document.getElementById("reise"),quiz=document.getElementById("quiz"),start=document.getElementById("start"),formular=document.getElementById("formular"),fragen=document.getElementById("fragen"),auswertung=document.getElementById("auswertung"),loesungen=document.getElementById("loesungen"),opened=new Set();
+
+tuerDaten.forEach((t,i)=>{const d=document.createElement("details");d.className="tuer";const s=document.createElement("summary");s.innerHTML=`<span class="nummer">${String(i+1).padStart(2,"0")}</span><span class="ort">${t.ort}</span><h3>${t.name}</h3><p>Tür öffnen ✦</p>`;const c=document.createElement("div");c.className="tuer-inhalt";const zusatz=document.createElement("p");zusatz.innerHTML=`<strong>${t.zusatz}</strong>`;c.append(zusatz);t.text.forEach(txt=>{const p=document.createElement("p");p.textContent=txt;c.append(p)});const ent=document.createElement("p");ent.className="entdeckung";ent.textContent="Entdeckung: "+t.entdeckung;c.append(ent);d.append(s,c);karten.append(d)});
+const tuerchen=document.querySelectorAll(".tuer");
+function tuerFortschritt(){const n=opened.size;document.getElementById("zaehler").textContent=n===6?"Alle sechs Türchen sind geöffnet. Das Quiz wartet auf dich!":`Du hast ${n} von 6 Türchen geöffnet.`;document.getElementById("leiste").style.setProperty("--anteil",`${n/6*100}%`);if(n===6){start.disabled=false;start.textContent="Weihnachtsquiz starten";document.getElementById("freischaltung").textContent="Super, du hast alle Türchen entdeckt!"}}
+tuerchen.forEach((d,i)=>d.addEventListener("toggle",()=>{if(d.open)opened.add(i);tuerFortschritt()}));
+
+quizDaten.forEach((entry,i)=>{const field=document.createElement("fieldset"),legend=document.createElement("legend");legend.textContent=`${i+1}. ${entry.frage}`;field.append(legend);entry.optionen.forEach((text,n)=>{const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name=`frage-${i}`;input.value=n;input.required=true;label.className="antwort";label.append(input,document.createTextNode(text));field.append(label)});fragen.append(field)});
+function quizFortschritt(){const n=formular.querySelectorAll('input[type="radio"]:checked').length;document.getElementById("quiz-fortschritt").textContent=`${n} von 6 Fragen beantwortet`}
+start.addEventListener("click",()=>{reise.hidden=true;quiz.hidden=false;document.getElementById("quiz-titel").focus()});document.getElementById("zurueck").addEventListener("click",()=>{quiz.hidden=true;reise.hidden=false});formular.addEventListener("change",()=>{quizFortschritt();auswertung.hidden=true});
+formular.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(formular);let punkte=0;loesungen.replaceChildren();quizDaten.forEach((entry,i)=>{const answer=Number(fd.get(`frage-${i}`)),treffer=answer===entry.richtig;if(treffer)punkte++;const li=document.createElement("li"),strong=document.createElement("strong");strong.className=treffer?"richtig":"falsch";strong.textContent=treffer?"Richtig: ":"Nicht richtig: ";li.append(strong,document.createTextNode(treffer?`${entry.frage} ${entry.erklaerung}`:`${entry.frage} Richtige Antwort: ${entry.optionen[entry.richtig]}. ${entry.erklaerung}`));loesungen.append(li)});document.getElementById("ergebnis-titel").textContent=`${punkte} von 6 Sternen`;document.getElementById("sterne").textContent="★".repeat(punkte)+"☆".repeat(6-punkte);document.getElementById("ergebnis-text").textContent=punkte===6?"Perfekt! Du kennst die Vision und Ziele der Allianz.":"Schau dir die Erklärungen an – dein geheimes Symbol erhältst du trotzdem.";auswertung.hidden=false;document.getElementById("ergebnis-titel").focus()});
+document.getElementById("neustart").addEventListener("click",()=>{formular.reset();quizFortschritt();auswertung.hidden=true;document.getElementById("quiz-titel").focus()});
+quizFortschritt();tuerFortschritt();const willkommen=document.getElementById("willkommen");if(willkommen.showModal)willkommen.showModal();document.getElementById("willkommen-start").addEventListener("click",()=>willkommen.close());
+</script>
+</body>
+</html>
